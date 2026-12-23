@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>To-Do List</h1>
+      <p class="subtitle">Keep track of your tasks simply.</p>
+    </header>
+
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="What needs to be done?"
+        aria-label="New task"
+        maxlength="200"
+        required
+      />
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <section class="card" aria-label="Task list">
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        </div>
+        <span id="task-count" class="task-count">0 items left</span>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <div id="empty-state" class="empty-state">
+        No tasks here yet. Add one above to get started!
+      </div>
+
+      <footer class="card-footer">
+        <span class="hint">Double-click a task to edit</span>
+        <button type="button" id="clear-completed" class="btn-link">Clear completed</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

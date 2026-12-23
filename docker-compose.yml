@@ -1,0 +1,8 @@
+services:
+  todolist:
+    image: bhavishyacherakula/todolist:v1.0.0
+    build: .
+    container_name: todolist-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
